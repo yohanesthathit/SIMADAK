@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pendidikan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+    }
+    header {
+        background-color: #004d99;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+        margin-top: 0;
+        color: #004d99;
+    }
+    canvas {
+        margin-top: 10px;
+    }
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #004d99;
+        color: white;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📊 Dashboard Pendidikan & Kemahasiswaan</h1>
+</header>
+
+<main class="grid-container">
+
+    <!-- Masa Studi -->
+    <div class="card">
+        <h2>Masa Studi</h2>
+        <p>Rata-rata masa studi per tahun.</p>
+        <canvas id="masaStudiChart" height="200"></canvas>
+    </div>
+
+    <!-- IPK -->
+    <div class="card">
+        <h2>IPK</h2>
+        <p>Rata-rata IPK per tahun.</p>
+        <canvas id="ipkChart" height="200"></canvas>
+    </div>
+
+    <!-- Bidang Kerja -->
+    <div class="card">
+        <h2>Bidang Kerja</h2>
+        <p>Persentase lulusan bekerja di bidang sesuai & tidak sesuai.</p>
+        <canvas id="bidangKerjaChart" height="200"></canvas>
+    </div>
+
+    <!-- Waktu Tunggu Kerja -->
+    <div class="card">
+        <h2>Waktu Tunggu Kerja</h2>
+        <p>Distribusi waktu tunggu lulusan.</p>
+        <canvas id="waktuTungguChart" height="200"></canvas>
+    </div>
+
+    <!-- Kepuasan Pengguna -->
+    <div class="card">
+        <h2>Kepuasan Pengguna</h2>
+        <p>Persentase pengguna yang merasa puas.</p>
+        <canvas id="kepuasanChart" height="200"></canvas>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2025 Dashboard Pendidikan</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Masa Studi Chart
+    new Chart(document.getElementById('masaStudiChart'), {
+        type: 'line',
+        data: {
+            labels: ['2019', '2020', '2021', '2022', '2023'],
+            datasets: [{
+                label: 'Rata-rata Masa Studi (tahun)',
+                data: [4.1, 4.0, 3.9, 4.2, 4.0],
+                borderColor: '#004d99',
+                backgroundColor: 'rgba(0,77,153,0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // IPK Chart
+    new Chart(document.getElementById('ipkChart'), {
+        type: 'bar',
+        data: {
+            labels: ['2019', '2020', '2021', '2022', '2023'],
+            datasets: [{
+                label: 'Rata-rata IPK',
+                data: [3.45, 3.50, 3.55, 3.60, 3.58],
+                backgroundColor: '#007BFF'
+            }]
+        },
+        options: { scales: { y: { min: 3.0, max: 4.0 } } }
+    });
+
+    // Bidang Kerja Chart
+    new Chart(document.getElementById('bidangKerjaChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Sesuai Bidang', 'Tidak Sesuai Bidang'],
+            datasets: [{
+                data: [75, 25],
+                backgroundColor: ['#28a745', '#dc3545']
+            }]
+        }
+    });
+
+    // Waktu Tunggu Kerja Chart
+    new Chart(document.getElementById('waktuTungguChart'), {
+        type: 'pie',
+        data: {
+            labels: ['< 6 bulan', '6-12 bulan', '> 12 bulan'],
+            datasets: [{
+                data: [60, 25, 15],
+                backgroundColor: ['#17a2b8', '#ffc107', '#6c757d']
+            }]
+        }
+    });
+
+    // Kepuasan Pengguna Chart
+    new Chart(document.getElementById('kepuasanChart'), {
+        type: 'bar',
+        data: {
+            labels: ['2019', '2020', '2021', '2022', '2023'],
+            datasets: [{
+                label: 'Kepuasan (%)',
+                data: [85, 87, 90, 88, 91],
+                backgroundColor: '#20c997'
+            }]
+        },
+        options: { scales: { y: { min: 0, max: 100 } } }
+    });
+</script>
+
+</body>
+</html>

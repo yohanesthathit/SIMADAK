@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Penelitian</title>
+    <link rel="stylesheet" href="input_penelitian.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+            <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+            <div class="navbar-menu">
+                <a href="home.html">Home</a>
+                <a href="home.html?view=Pendidikan">Pendidikan</a>
+                <a href="home.html?view=Penelitian" class="active">Penelitian</a>
+                <a href="home.html?view=Pengabdian">Pengabdian</a>
+                <a href="sdm.html">SDM</a>
+            </div>
+        </div>
+        <a href="#" class="logout">Log Out</a>
+    </div>
+
+    <div class="container">
+        <h2>Form Input Penelitian</h2>
+        <form action="" method="post">
+            <table>
+                <tr>
+                    <td><label for="judul_penelitian">Judul Penelitian</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="judul_penelitian" name="judul_penelitian" placeholder="Masukkan Judul Penelitian" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="link_penelitian">Link Penelitian</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="url" id="link_penelitian" name="link_penelitian" placeholder="Masukkan Link Penelitian">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="nik">NIK</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="nik" name="nik" placeholder="Masukkan NIK">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="nama_dosen">Nama Dosen</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="nama_dosen" name="nama_dosen" placeholder="Masukkan Nama Dosen">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="luaran">Luaran Penelitian</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <select id="luaran" name="luaran">
+                            <option value="">Pilih</option>
+                            <option value="buku referensi">Buku Referensi</option>
+                            <option value="monograf">Monograf</option>
+                            <option value="book chapter">Book Chapter</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="jenis_publikasi">Jenis Publikasi</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <select id="jenis_publikasi" name="jenis_publikasi">
+                            <option value="">Pilih</option>
+                            <option value="jurnal">Jurnal</option>
+                            <option value="buku">Buku</option>
+                            <option value="monograf">Monograf</option>
+                            <option value="book chapter">Book Chapter</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="jurnal">Jurnal</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="jurnal" name="jurnal" placeholder="Nama Jurnal">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="akreditasi">Akreditasi Jurnal</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <select id="akreditasi" name="akreditasi">
+                            <option value="">Pilih</option>
+                            <option value="nasional">Nasional</option>
+                            <option value="nasional bereputasi">Nasional Bereputasi</option>
+                            <option value="internasional">Internasional</option>
+                            <option value="internasional bereputasi">Internasional Bereputasi</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="sinta">Nasional Bereputasi (SINTA)</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <select id="sinta" name="sinta">
+                            <option value="">Pilih</option>
+                            <option value="SINTA 1">SINTA 1</option>
+                            <option value="SINTA 2">SINTA 2</option>
+                            <option value="SINTA 3">SINTA 3</option>
+                            <option value="SINTA 4">SINTA 4</option>
+                            <option value="SINTA 5">SINTA 5</option>
+                            <option value="SINTA 6">SINTA 6</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="internasional">Internasional Bereputasi</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <select id="internasional" name="internasional">
+                            <option value="">Pilih</option>
+                            <option value="Q1">Q1</option>
+                            <option value="Q2">Q2</option>
+                            <option value="Q3">Q3</option>
+                            <option value="Q4">Q4</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="integrasi">Integrasi dengan Bahan Ajar</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="integrasi" name="integrasi" placeholder="Masukkan integrasi bahan ajar">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="text-center">
+                        <button type="submit">Simpan</button>
+                        <button type="reset" class="reset-btn">Reset</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>

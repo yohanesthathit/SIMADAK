@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Penelitian</title>
+<link rel="stylesheet" href="penelitian.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+        <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+        <div class="navbar-menu">
+            <a href="home.html">Home</a>
+            <a href="home.html?view=Pendidikan">Pendidikan</a>
+            <a href="home.html?view=Penelitian" class="active">Penelitian</a>
+            <a href="home.html?view=Pengabdian">Pengabdian</a>
+            <a href="sdm.html">SDM</a>
+        </div>
+    </div>
+    <a href="#" class="logout">Log Out</a>
+</div>
+
+<div class="container">
+    <label for="filter">Pelaku:</label>
+    <select id="filter">
+        <option value="all">Semua</option>
+        <option value="Dosen">Dosen</option>
+        <option value="Mahasiswa">Mahasiswa</option>
+    </select>
+    <!-- Tambahan Search -->
+    <label for="search" style="margin-left: 20px;">Cari:</label>
+    <input type="text" id="search" placeholder="Ketik untuk mencari...">
+
+
+    <table id="penelitianTable">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Penelitian Terbaru</th>
+                <th>Jenis Publikasi</th>
+                <th>Prodi</th>
+            </tr>
+        </thead>
+        <tr data-type="dosen">
+            <td><a href="klik_dosen_penelitian.html?nama=Dr.%20Perminas%20Pangeran">Dr. Perminas Pangeran</a></td>
+            <td><a href="show_penelitian.html">2024</a></td>
+            <td>Book</td>
+            <td>Fakultas Bisnis</td>
+        </tr>
+        <tr data-type="dosen">
+            <td><a href="klik_dosen_penelitian.html?nama=Erni%20Ekawati,%20PhD">Erni Ekawati, PhD</a></td>
+            <td><a href="#">2025</a></td>
+            <td>Jurnal</td>
+            <td>Manajemen</td>
+        </tr>
+        <tr data-type="dosen">
+            <td><a href="klik_dosen_penelitian.html?nama=Putu%20Kresna,%20S.Kom">Putu Kresna, S.Kom</a></td>
+            <td><a href="#">2024</a></td>
+            <td>Jurnal</td>
+            <td>Teknik Informatika</td>
+        </tr>
+            <!-- Contoh Mahasiswa -->
+            <tr data-type="mahasiswa">
+                <td><a href="klik_dosen_penelitian.html?nama=Budi%20Santoso">Budi Santoso</a></td>
+                <td><a href="#">2024</a></td>
+                <td>Jurnal</td>
+                <td>Manajemen</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+const filterSelect = document.getElementById("filter");
+const searchInput = document.getElementById("search");
+const rows = document.querySelectorAll("#penelitianTable tbody tr");
+
+function applyFilters() {
+    const selected = filterSelect.value.toLowerCase();
+    const searchText = searchInput.value.toLowerCase();
+
+    rows.forEach(row => {
+        const typeMatch = (selected === "all" || row.dataset.type.toLowerCase() === selected);
+        const textMatch = row.innerText.toLowerCase().includes(searchText);
+
+        if (typeMatch && textMatch) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+filterSelect.addEventListener("change", applyFilters);
+searchInput.addEventListener("keyup", applyFilters);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman SDM</title>
+<link rel="stylesheet" href="sdm.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+        <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+        <div class="navbar-menu">
+            <a href="home.html" onclick="setViewMode('all', this)">Home</a>
+            <a href="home.html?view=Pendidikan" onclick="setViewMode('Pendidikan', this)">Pendidikan</a>
+            <a href="home.html?view=Penelitian" onclick="setViewMode('Penelitian', this)">Penelitian</a>
+            <a href="home.html?view=Pengabdian" onclick="setViewMode('Pengabdian', this)">Pengabdian</a>
+            <a href="sdm.html" class="active">SDM</a>
+        </div>
+    </div>
+    <a href="#" class="logout">Log Out</a>
+</div>
+
+<div class="container">
+    <label for="filter">Pilih Program Studi/Fakultas:</label>
+    <select id="filter" onchange="filterTable()">
+        <option value="all">Semua</option>
+        <option value="Fakultas Bisnis">Fakultas Bisnis</option>
+        <option value="Manajemen">Manajemen</option>
+        <option value="Akuntansi">Akuntansi</option>
+        <option value="Magister Manajemen">Magister Manajemen</option>
+    </select>
+    <!-- Tambahan Search -->
+    <label for="search" style="margin-left: 20px;">Cari:</label>
+    <input type="text" id="search" placeholder="Ketik untuk mencari..." onchange="filterTable()">
+
+    <table id="sdmTable">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Pendidikan Terakhir</th>
+                <th>Jabatan Fungsional</th>
+                <th>Sertifikasi</th>
+                <th>Kontribusi Intelektual</th>
+                <th>Unit</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-unit="Fakultas Bisnis">
+                <td><a href="biodata.html?nama=Dr.+Perminas+Pangeran">Dr. Perminas Pangeran</a></td>
+                <td>Doktor</td>
+                <td>Lektor Kepala</td>
+                <td>CSA, CRP</td>
+                <td><a href="#">Penelitian</a> | <a href="#">Pengabdian</a></td>
+                <td>Fakultas Bisnis</td>
+            </tr>
+            <tr data-unit="Fakultas Bisnis">
+                <td><a href="biodata.html?nama=Erni+Ekawati,+PhD">Erni Ekawati, PhD</a></td>
+                <td>Doktor</td>
+                <td>Lektor Kepala</td>
+                <td>CSA</td>
+                <td><a href="#">Penelitian</a> | <a href="#">Pengabdian</a></td>
+                <td>Fakultas Bisnis</td>
+            </tr>
+            <tr data-unit="Manajemen">
+                <td><a href="biodata.html?nama=Putu+Kresna,+S.Kom">Putu Kresna, S.Kom</a></td>
+                <td>Sarjana</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Manajemen</td>
+            </tr>
+            <tr data-unit="Akuntansi">
+                <td><a href="biodata.html?nama=Agus+Setiawan,+SE">Agus Setiawan, SE</a></td>
+                <td>Magister</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Akuntansi</td>
+            </tr>
+            <tr data-unit="Magister Manajemen">
+                <td><a href="biodata.html?nama=Lestari+Wulandari,+MM">Lestari Wulandari, MM</a></td>
+                <td>Magister</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Magister Manajemen</td>
+            </tr>
+
+            <!-- Data Dummy -->
+            <tr data-unit="Fakultas Bisnis">
+                <td><a href="biodata.html?nama=Budi+Santoso,+MBA">Budi Santoso, MBA</a></td>
+                <td>Magister</td>
+                <td>Lektor</td>
+                <td>CPM</td>
+                <td><a href="#">Penelitian</a></td>
+                <td>Fakultas Bisnis</td>
+            </tr>
+            <tr data-unit="Fakultas Bisnis">
+                <td><a href="biodata.html?nama=Siti+Rahmawati,+SE">Siti Rahmawati, SE</a></td>
+                <td>Magister</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Fakultas Bisnis</td>
+            </tr>
+            <tr data-unit="Manajemen">
+                <td><a href="biodata.html?nama=Andi+Kurniawan,+MM">Andi Kurniawan, MM</a></td>
+                <td>Magister</td>
+                <td>Lektor</td>
+                <td>-</td>
+                <td><a href="#">Pengabdian</a></td>
+                <td>Manajemen</td>
+            </tr>
+            <tr data-unit="Manajemen">
+                <td><a href="biodata.html?nama=Desi+Anggraini,+S.E">Desi Anggraini, S.E</a></td>
+                <td>Sarjana</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Manajemen</td>
+            </tr>
+            <tr data-unit="Akuntansi">
+                <td><a href="biodata.html?nama=Ratna+Dewi,+Ak">Ratna Dewi, Ak</a></td>
+                <td>Magister</td>
+                <td>Lektor</td>
+                <td>CPA</td>
+                <td><a href="#">Penelitian</a></td>
+                <td>Akuntansi</td>
+            </tr>
+            <tr data-unit="Akuntansi">
+                <td><a href="biodata.html?nama=Dewi+Lestari,+S.Ak">Dewi Lestari, S.Ak</a></td>
+                <td>Sarjana</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Akuntansi</td>
+            </tr>
+            <tr data-unit="Magister Manajemen">
+                <td><a href="biodata.html?nama=Yudi+Pratama,+MM">Yudi Pratama, MM</a></td>
+                <td>Magister</td>
+                <td>Lektor</td>
+                <td>-</td>
+                <td><a href="#">Penelitian</a></td>
+                <td>Magister Manajemen</td>
+            </tr>
+            <tr data-unit="Magister Manajemen">
+                <td><a href="biodata.html?nama=Nina+Kurniasih,+MM">Nina Kurniasih, MM</a></td>
+                <td>Magister</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>Magister Manajemen</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        const filterSelect = document.getElementById("filter");
+        const searchInput = document.getElementById("search");
+        const rows = document.querySelectorAll("#sdmTable tbody tr");
+
+        function applyFilters() {
+            const selected = filterSelect.value.toLowerCase();
+            const searchText = searchInput.value.toLowerCase();
+
+            rows.forEach(row => {
+                const typeMatch = (selected === "all" || row.dataset.unit.toLowerCase() === selected);
+                const textMatch = row.innerText.toLowerCase().includes(searchText);
+
+                if (typeMatch && textMatch) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        filterSelect.addEventListener("change", applyFilters);
+        searchInput.addEventListener("keyup", applyFilters);
+    </script>
+
+</body>
+</html>

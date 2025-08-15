@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Fakultas Bisnis</title>
+<link rel="stylesheet" href="home.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+        <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+        <div class="navbar-menu">
+            <a href="#" class="active" onclick="setViewMode('all', this)">Home</a>
+            <a href="#" onclick="setViewMode('Pendidikan', this)">Pendidikan</a>
+            <a href="#" onclick="setViewMode('Penelitian', this)">Penelitian</a>
+            <a href="#" onclick="setViewMode('Pengabdian', this)">Pengabdian</a>
+            <a href="sdm.html">SDM</a>
+        </div>
+    </div>
+    <a href="#" class="logout">Log Out</a>
+</div>
+
+<!-- Filter Dropdown -->
+<div class="filter-container">
+    <select id="fakultas" onchange="updatePeriodeOptions(); filterChart();">
+        <option value="Fakultas Bisnis">Fakultas Bisnis</option>
+        <option value="Manajemen">Manajemen</option>
+        <option value="Akuntansi">Akuntansi</option>
+        <option value="Magister Manajemen">Magister Manajemen</option>
+    </select>
+
+    <select id="periode" onchange="filterChart()"></select>
+</div>
+
+<!-- Chart -->
+<div class="chart-container">
+    <div class="chart-header-right">
+        <h2 id="fakultas-title">Fakultas Bisnis</h2>
+        <a href="#" id="detail-link" class="detail-link">Tampilkan Detail</a>
+    </div>
+    <canvas id="myChart"></canvas>
+</div>
+
+<script>
+let viewMode = 'all'; // all, Pendidikan, Penelitian, Pengabdian
+
+const ctx = document.getElementById('myChart').getContext('2d');
+let chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [],
+        datasets: [
+            { label: 'Pendidikan', data: [], backgroundColor: 'rgba(0, 162, 255, 0.8)' },
+            { label: 'Penelitian', data: [], backgroundColor: 'rgba(255, 99, 132, 0.8)' },
+            { label: 'Pengabdian', data: [], backgroundColor: 'rgba(0, 130, 0, 0.8)' }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+// Data Map Lengkap
+const dataMap = {
+    "Fakultas Bisnis": {
+        "Tahunan": { labels: ['2020', '2021', '2022', '2023', '2024', '2025'], data: [[55,50,90,60,30,90],[57,52,88,62,60,72],[62,61,85,50,90,65]] },
+        "Semester": { labels: ['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6'], data: [[50,55,60,65,70,75],[55,60,65,70,75,80],[60,65,70,75,80,85]] },
+        "Triwulan": { labels: ['Triwulan 1','Triwulan 2','Triwulan 3','Triwulan 4','Triwulan 5','Triwulan 6'], data: [[20,30,40,50,60,70],[25,35,45,55,65,75],[30,40,50,60,70,80]] }
+    },
+    "Manajemen": {
+        "Tahunan": { labels: ['2020', '2021', '2022', '2023', '2024', '2025'], data: [[60,65,70,75,80,85],[65,70,75,80,85,90],[70,75,80,85,90,95]] },
+        "Semester": { labels: ['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6'], data: [[50,60,70,80,90,100],[60,70,80,90,100,110],[70,80,90,100,110,120]] },
+        "Triwulan": { labels: ['Triwulan 1','Triwulan 2','Triwulan 3','Triwulan 4','Triwulan 5','Triwulan 6'], data: [[40,50,60,70,80,90],[45,55,65,75,85,95],[50,60,70,80,90,100]] }
+    },
+    "Akuntansi": {
+        "Tahunan": { labels: ['2020', '2021', '2022', '2023', '2024', '2025'], data: [[45,55,65,75,85,95],[50,60,70,80,90,100],[55,65,75,85,95,105]] },
+        "Semester": { labels: ['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6'], data: [[40,50,60,70,80,90],[50,60,70,80,90,100],[60,70,80,90,100,110]] },
+        "Triwulan": { labels: ['Triwulan 1','Triwulan 2','Triwulan 3','Triwulan 4','Triwulan 5','Triwulan 6'], data: [[40,50,60,70,80,90],[50,60,70,80,90,100],[60,70,80,90,100,110]] }
+    },
+    "Magister Manajemen": {
+        "Tahunan": { labels: ['2020', '2021', '2022', '2023', '2024', '2025'], data: [[70,80,90,100,110,120],[80,90,100,110,120,130],[90,100,110,120,130,140]] },
+        "Semester": { labels: ['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6'], data: [[80,90,100,110,120,130],[90,100,110,120,130,140],[100,110,120,130,140,150]] },
+        "Triwulan": { labels: ['Triwulan 1','Triwulan 2','Triwulan 3','Triwulan 4','Triwulan 5','Triwulan 6'], data: [[70,80,90,100,110,120],[80,90,100,110,120,130],[90,100,110,120,130,140]] }
+    }
+};
+
+function updateDetailLink() {
+    const link = document.getElementById('detail-link');
+    if (viewMode === 'Pendidikan') {
+        link.href = 'pendidikan.html';
+    } else if (viewMode === 'Penelitian') {
+        link.href = 'penelitian.html';
+    } else if (viewMode === 'Pengabdian') {
+        link.href = 'pengabdian.html';
+    } else {
+        link.href = '#'; // default jika 'all'
+    }
+}
+
+
+// Ganti tampilan dataset (semua atau salah satu)
+function setViewMode(mode, el) {
+    viewMode = mode;
+    document.querySelectorAll('.navbar-menu a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    filterChart();
+    updateDetailLink();
+}
+
+// Update pilihan periode sesuai fakultas
+function updatePeriodeOptions() {
+    const fakultas = document.getElementById('fakultas').value;
+    const periodeSelect = document.getElementById('periode');
+    periodeSelect.innerHTML = '';
+    Object.keys(dataMap[fakultas]).forEach(periode => {
+        const opt = document.createElement('option');
+        opt.value = periode;
+        opt.textContent = periode;
+        periodeSelect.appendChild(opt);
+    });
+}
+
+// Update Chart sesuai pilihan + mode
+function filterChart() {
+    const fakultas = document.getElementById('fakultas').value;
+    const periode = document.getElementById('periode').value;
+    const title = document.getElementById('fakultas-title');
+
+    if (dataMap[fakultas] && dataMap[fakultas][periode]) {
+        const selected = dataMap[fakultas][periode];
+        title.textContent = fakultas;
+        chart.data.labels = selected.labels;
+
+        if (viewMode === 'all') {
+            chart.data.datasets[0].data = selected.data[0];
+            chart.data.datasets[1].data = selected.data[1];
+            chart.data.datasets[2].data = selected.data[2];
+            chart.data.datasets[0].hidden = false;
+            chart.data.datasets[1].hidden = false;
+            chart.data.datasets[2].hidden = false;
+        } else if (viewMode === 'Pendidikan') {
+            chart.data.datasets[0].data = selected.data[0];
+            chart.data.datasets[0].hidden = false;
+            chart.data.datasets[1].hidden = true;
+            chart.data.datasets[2].hidden = true;
+        } else if (viewMode === 'Penelitian') {
+            chart.data.datasets[1].data = selected.data[1];
+            chart.data.datasets[0].hidden = true;
+            chart.data.datasets[1].hidden = false;
+            chart.data.datasets[2].hidden = true;
+        } else if (viewMode === 'Pengabdian') {
+            chart.data.datasets[2].data = selected.data[2];
+            chart.data.datasets[0].hidden = true;
+            chart.data.datasets[1].hidden = true;
+            chart.data.datasets[2].hidden = false;
+        }
+
+        chart.update();
+    }
+}
+
+// Inisialisasi awal
+updatePeriodeOptions();
+filterChart();
+updateDetailLink();
+</script>
+
+</body>
+</html>

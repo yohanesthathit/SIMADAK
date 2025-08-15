@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FFFFFF;
+}
+
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFD645;
+    padding: 8px 15px;
+    /* font-weight: bold; */
+    font-size: 20px;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar img {
+    height: 30px;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.navbar-menu a {
+    text-decoration: none;
+    color: black;
+}
+
+.navbar-menu a:hover {
+    text-decoration: underline;
+}
+
+.navbar-menu a.active {
+    font-weight: bold;
+}
+
+
+.logout {
+    text-decoration: none;
+    color: black;
+}
+
+/* Filter */
+.filter-container {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+select, input {
+    padding: 5px;
+    font-size: 14px;
+}
+
+.container {
+        padding: 20px;
+    }
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+}
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #1EAAF1;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #cceeff;
+}
+a {
+    color: black;
+}

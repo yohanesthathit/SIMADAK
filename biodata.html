@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata</title>
+    <link rel="stylesheet" href="biodata.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+            <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+            <div class="navbar-menu">
+                <a href="home.html">Home</a>
+                <a href="home.html?view=Pendidikan">Pendidikan</a>
+                <a href="home.html?view=Penelitian">Penelitian</a>
+                <a href="home.html?view=Pengabdian">Pengabdian</a>
+                <a href="sdm.html" class="active">SDM</a>
+            </div>
+        </div>
+        <a href="#" class="logout">Log Out</a>
+    </div>
+    <div class="container">
+        <table border="0" class="biodata">
+            <tr>
+                <th>Nama</th>
+                <td>:</td>
+                <td><span id="nama"></span></td>
+            </tr>
+            <tr>
+                <th>Bidang Kepakaran</th>
+                <td>:</td>
+                <td><span id="kepakaran"></span></td>
+            </tr>
+            <tr>
+                <th>Prodi</th>
+                <td>:</td>
+                <td><span id="prodi"></span></td>
+            </tr>
+            <tr>
+                <th>Pendidikan</th>
+                <td>:</td>
+                <td><ul id="pendidikan"></ul></td>
+            </tr>
+            <tr>
+                <th>Jabatan Fungsional</th>
+                <td>:</td>
+                <td><span id="jabatan"></span></td>
+            </tr>
+            <tr>
+                <th>Penghargaan</th>
+                <td>:</td>
+                <td><ul id="penghargaan"></ul></td>
+            <tr>
+                <th>Kontribusi Intelektual</th>
+                <td>:</td>
+                <td>
+                    <div class="button-group">
+                        <button class="btn-penelitian">Penelitian</button>
+                        <button class="btn-pengabdian">Pengabdian</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table border="0">
+            <tr>
+                <td colspan="3"><div class="foto" id="foto">FOTO</div></td>
+            </tr>
+            <tr>
+                <td>NIDN</td>
+                <td>:</td>
+                <td><span id="nidn"></span></td>
+            </tr>
+            <tr>
+                <td>NIK</td>
+                <td>:</td>
+                <td><span id="nik"></span></td>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const nama = params.get("nama");
+
+        const biodata = {
+            "Dr. Perminas Pangeran": {
+                kepakaran: "Manajemen Strategis",
+                prodi: "Manajemen",
+                pendidikan: [
+                    "S1 Universitas A, 2000",
+                    "S2 Universitas B, 2005",
+                    "S3 Universitas C, 2010"
+                ],
+                jabatan: "Lektor Kepala",
+                penghargaan: ["Penghargaan A", "Penghargaan B"],
+                foto: "https://www.ukdw.ac.id/public_html/wp-content/uploads/2017/12/Dr.-Perminas-Pangeran-Bisnis.jpg",
+                nidn: "123456789",
+                nik: "17230001"
+            },
+            "Erni Ekawati, PhD": {
+                kepakaran: "Akuntansi Keuangan",
+                prodi: "Akuntansi",
+                pendidikan: [
+                    "S1 Universitas X, 2001",
+                    "S2 Universitas Y, 2006",
+                    "S3 Universitas Z, 2011"
+                ],
+                jabatan: "Lektor Kepala",
+                penghargaan: ["Penghargaan C", "Penghargaan D"],
+                foto: "https://www.ukdw.ac.id/public_html/wp-content/uploads/2017/12/63_Erni-Ekawati_Bisnis-21.jpg",
+                nidn: "987654321",
+                nik: "17230002"
+            },
+            "Putu Kresna, S.Kom": {
+                kepakaran: "Informatika",
+                prodi: "Teknik Informatika",
+                pendidikan: ["S1 Universitas A, 2010"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "Foto/Putu.jpg",
+                nidn: "123456789",
+                nik: "17230003"
+            },
+            "Agus Setiawan, SE": {
+                kepakaran: "Akuntansi",
+                prodi: "Akuntansi",
+                pendidikan: ["S1 Universitas B, 2005"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230004"
+            },
+            "Lestari Wulandari, MM": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas C, 2010"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230005"
+            },
+            "Budi Santoso, MBA": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas D, 2000"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230006"
+            },
+            "Siti Rahmawati, SE": {
+                kepakaran: "Akuntansi",
+                prodi: "Akuntansi",
+                pendidikan: ["S1 Universitas E, 2001"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230007"
+            },
+            "Andi Kurniawan, MM": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas F, 2006"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230008"
+            },
+            "Desi Anggraini, S.E": {
+                kepakaran: "Akuntansi",
+                prodi: "Akuntansi",
+                pendidikan: ["S1 Universitas G, 2008"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230009"
+            },
+            "Ratna Dewi, Ak": {
+                kepakaran: "Akuntansi",
+                prodi: "Akuntansi",
+                pendidikan: ["S1 Universitas H, 2011"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230010"
+            },
+            "Dewi Lestari, S.Ak": {
+                kepakaran: "Akuntansi",
+                prodi: "Akuntansi",
+                pendidikan: ["S1 Universitas I, 2012"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230011"
+            },
+            "Yudi Pratama, MM": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas J, 2013"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230012"
+            },
+            "Nina Kurniasih, MM": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas K, 2014"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230013"
+            },
+            "Anton Wijaya, PhD": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: [
+                    "S1 Universitas L, 2002",
+                    "S2 Universitas M, 2007",
+                    "S3 Universitas N, 2012"
+                ],
+                jabatan: "Lektor Kepala",
+                penghargaan: [],
+                foto: "",
+                nidn: "987654321",
+                nik: "17230014"
+            },
+            "Sri Wahyuni, S.M": {
+                kepakaran: "Manajemen",
+                prodi: "Manajemen",
+                pendidikan: ["S1 Universitas O, 2015"],
+                jabatan: "Lektor",
+                penghargaan: [],
+                foto: "",
+                nidn: "123456789",
+                nik: "17230015"
+            }
+        };
+
+        const data = biodata[nama];
+        if (data) {
+            document.getElementById("nama").textContent = nama;
+            document.getElementById("kepakaran").textContent = data.kepakaran;
+            document.getElementById("prodi").textContent = data.prodi;
+            document.getElementById("jabatan").textContent = data.jabatan;
+            document.getElementById("nidn").textContent = data.nidn;
+            document.getElementById("nik").textContent = data.nik;
+
+            const ulPendidikan = document.getElementById("pendidikan");
+            data.pendidikan.forEach(p => {
+                const li = document.createElement("li");
+                li.textContent = p;
+                ulPendidikan.appendChild(li);
+            });
+
+            const ulPenghargaan = document.getElementById("penghargaan");
+            data.penghargaan.forEach(p => {
+                const li = document.createElement("li");
+                li.textContent = p;
+                ulPenghargaan.appendChild(li);
+            });
+
+            document.getElementById("foto").innerHTML = `<img src="${data.foto}" alt="Foto ${nama}">`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Kemahasiswaan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+    }
+    header {
+        background-color: #00695c;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+        margin-top: 0;
+        color: #00695c;
+    }
+    canvas {
+        margin-top: 10px;
+    }
+    ul {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+    footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #00695c;
+        color: white;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Dashboard Kemahasiswaan</h1>
+</header>
+
+<main class="grid-container">
+
+    <!-- Mahasiswa Aktif & Asing -->
+    <div class="card">
+        <h2>Mahasiswa Aktif & Asing</h2>
+        <p>Jumlah Mahasiswa per kategori.</p>
+        <canvas id="mahasiswaAktifChart" height="200"></canvas>
+    </div>
+
+    <!-- Pengembangan Karir -->
+    <div class="card">
+        <h2>Pengembangan Karir & Kompetensi</h2>
+        <p>Jumlah kegiatan dan peserta per tahun.</p>
+        <canvas id="karirChart" height="200"></canvas>
+    </div>
+
+    <!-- Efektivitas Pelatihan -->
+    <div class="card">
+        <h2>Efektivitas Pelatihan Mahasiswa</h2>
+        <p>Persentase kepuasan mengikuti P3DM & P2KMM.</p>
+        <canvas id="pelatihanChart" height="200"></canvas>
+    </div>
+
+    <!-- Prestasi Akademik & Non-Akademik -->
+    <div class="card">
+        <h2>Prestasi Akademik & Non-Akademik</h2>
+        <p>Jumlah prestasi per tingkat.</p>
+        <canvas id="prestasiChart" height="200"></canvas>
+    </div>
+
+    <!-- MBKM -->
+    <div class="card">
+        <h2>MBKM</h2>
+        <p>Jumlah mahasiswa mengikuti program MBKM.</p>
+        <canvas id="mbkmChart" height="200"></canvas>
+    </div>
+
+    <!-- Lembaga Kemahasiswaan -->
+    <div class="card">
+        <h2>Lembaga Kemahasiswaan & Kelompok Studi</h2>
+        <p>Jumlah lembaga aktif.</p>
+        <canvas id="lembagaChart" height="200"></canvas>
+    </div>
+
+    <!-- Layanan Akademik -->
+    <div class="card">
+        <h2>Layanan Akademik</h2>
+        <ul>
+            <li>Layanan Sistem Informasi (PMB, e-Class, SAC, dll)</li>
+            <li>Buku Panduan Akademik</li>
+            <li>Buku Pedoman Skripsi</li>
+            <li>Buku Panduan Internship</li>
+        </ul>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2025 Dashboard Kemahasiswaan</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Mahasiswa Aktif & Asing
+    new Chart(document.getElementById('mahasiswaAktifChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Total', 'Laki-laki', 'Perempuan', 'Kristen', 'Katolik', 'Islam', 'Hindu', 'Budha', 'Khonghucu', 'Dari Jawa', 'Luar Jawa', 'Luar Negeri'],
+            datasets: [{
+                label: 'Jumlah Mahasiswa',
+                data: [2000, 1100, 900, 800, 400, 600, 50, 30, 20, 1500, 450, 50],
+                backgroundColor: '#26a69a'
+            }]
+        }
+    });
+
+    // Pengembangan Karir
+    new Chart(document.getElementById('karirChart'), {
+        type: 'line',
+        data: {
+            labels: ['2019', '2020', '2021', '2022', '2023'],
+            datasets: [{
+                label: 'Jumlah Kegiatan',
+                data: [5, 6, 8, 10, 12],
+                borderColor: '#00796b',
+                backgroundColor: 'rgba(0,121,107,0.2)',
+                fill: true
+            },
+            {
+                label: 'Jumlah Peserta',
+                data: [200, 250, 300, 400, 500],
+                borderColor: '#26a69a',
+                backgroundColor: 'rgba(38,166,154,0.2)',
+                fill: true
+            }]
+        }
+    });
+
+    // Efektivitas Pelatihan
+    new Chart(document.getElementById('pelatihanChart'), {
+        type: 'bar',
+        data: {
+            labels: ['P3DM', 'P2KMM'],
+            datasets: [{
+                label: 'Persentase Kepuasan',
+                data: [85, 88],
+                backgroundColor: ['#8e24aa', '#ab47bc']
+            }]
+        },
+        options: { scales: { y: { max: 100, min: 0 } } }
+    });
+
+    // Prestasi Akademik & Non-Akademik
+    new Chart(document.getElementById('prestasiChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Lokal', 'Nasional', 'Internasional'],
+            datasets: [{
+                data: [30, 15, 5],
+                backgroundColor: ['#42a5f5', '#1e88e5', '#0d47a1']
+            }]
+        }
+    });
+
+    // MBKM
+    new Chart(document.getElementById('mbkmChart'), {
+        type: 'bar',
+        data: {
+            labels: ['P2MW', 'PKM', 'MSIB', 'Pertukaran Pelajar', 'KKN-T'],
+            datasets: [{
+                label: 'Jumlah Peserta',
+                data: [20, 15, 25, 10, 30],
+                backgroundColor: '#ff7043'
+            }]
+        }
+    });
+
+    // Lembaga Kemahasiswaan
+    new Chart(document.getElementById('lembagaChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Aktif', 'Tidak Aktif'],
+            datasets: [{
+                data: [15, 3],
+                backgroundColor: ['#66bb6a', '#ef5350']
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

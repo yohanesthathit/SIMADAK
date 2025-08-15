@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Penelitian</title>
+    <link rel="stylesheet" href="klik_dosen_penelitian.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+            <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+            <div class="navbar-menu">
+                <a href="home.html">Home</a>
+                <a href="home.html?view=Pendidikan">Pendidikan</a>
+                <a href="home.html?view=Penelitian" class="active">Penelitian</a>
+                <a href="home.html?view=Pengabdian">Pengabdian</a>
+                <a href="sdm.html">SDM</a>
+            </div>
+        </div>
+        <a href="#" class="logout">Log Out</a>
+    </div>
+
+    <div class="container">
+        <!-- <label for="filter">Pelaku:</label>
+        <select id="filter">
+            <option value="all">Semua</option>
+            <option value="Dosen">Dosen</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+        </select> -->
+        <!-- Tambahan Search -->
+        <label for="search" style="margin-left: 20px;">Cari:</label>
+        <input type="text" id="search" placeholder="Ketik untuk mencari...">
+
+        <h2 id="nama-dosen" style="text-align: center; background-color: #fcd34d; padding: 10px; border-radius: 5px;">
+            <!-- Nama dosen akan diisi lewat JS -->
+            <button onclick="window.location.href='input_penelitian.html'" style="float: right; background-color: white; border-radius: 20px; border: none; padding: 5px 15px; font-weight: bold; cursor: pointer;">Tambah <span style="font-size: 20px;">+</span></button>
+        </h2>
+
+
+        <table id="penelitian-dosen-table" style="border-collapse: collapse; width: 100%; text-align: center;">
+            <thead style="background-color: #3bb3e6; color: white;">
+                <tr>
+                    <th>Judul Penelitian</th>
+                    <th>Tahun</th>
+                    <th>Jenis Publikasi</th>
+                    <th>Level</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: white;">
+                    <td><a href="show_penelitian.html">Penelitian 1</a></td>
+                    <td>2024</td>
+                    <td>Book</td>
+                    <td></td>
+                    <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+                </tr>
+                <tr style="background-color: #b3e5fc;">
+                    <td><a href="#">Penelitian 2</a></td>
+                    <td>2025</td>
+                    <td>Jurnal</td>
+                    <td></td>
+                    <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+                </tr>
+                <tr style="background-color: white;">
+                    <td><a href="#">Penelitian 3</a></td>
+                    <td>2024</td>
+                    <td>Jurnal</td>
+                    <td></td>
+                    <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+                </tr>
+            </tbody>
+        </table>
+        <script>
+            function hapusPenelitian(element) {
+                const row = element.closest("tr");
+                row.remove();
+            }
+        </script>
+    </div>
+   <script>
+    const searchInput = document.getElementById("search");
+    const rows = document.querySelectorAll("#penelitian-dosen-table tbody tr");
+
+    function applyFilters() {
+        const searchText = searchInput.value.toLowerCase();
+        rows.forEach(row => {
+            const textMatch = row.textContent.toLowerCase().includes(searchText);
+            row.style.display = textMatch ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("keyup", applyFilters);
+    
+    // Ambil parameter dari URL
+    const params = new URLSearchParams(window.location.search);
+    const namaDosen = params.get("nama");
+
+    // Tampilkan nama di <h2>
+    if (namaDosen) {
+        document.getElementById("nama-dosen").innerHTML = `
+            ${decodeURIComponent(namaDosen)}
+            <button onclick="window.location.href='input_penelitian.html'" style="float: right; background-color: white; border-radius: 20px; border: none; padding: 5px 15px; font-weight: bold; cursor: pointer;">
+                Tambah <span style="font-size: 20px;">+</span>
+            </button>
+        `;
+    }
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Penelitian</title>
+<link rel="stylesheet" href="pengabdian.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+        <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+        <div class="navbar-menu">
+            <a href="home.html">Home</a>
+            <a href="home.html?view=Pendidikan">Pendidikan</a>
+            <a href="home.html?view=Penelitian">Penelitian</a>
+            <a href="home.html?view=Pengabdian" class="active">Pengabdian</a>
+            <a href="sdm.html">SDM</a>
+        </div>
+    </div>
+    <a href="#" class="logout">Log Out</a>
+</div>
+
+<div class="container">
+    <label for="filter">Level:</label>
+    <select id="filter">
+        <option value="all">Semua</option>
+        <option value="Internasional">Internasional</option>
+        <option value="Nasional">Nasional</option>
+        <option value="Lokal">Lokal</option>
+    </select>
+    <!-- Tambahan Search -->
+    <label for="search" style="margin-left: 20px;">Cari:</label>
+    <input type="text" id="search" placeholder="Ketik untuk mencari...">
+    <h2 id="nama-dosen" style="text-align: right; background-color: #fcd34d; padding: 7px; border-radius: 5px;">
+        <button onclick="window.location.href='input_pengabdian.html'" 
+            style="background-color: white; border-radius: 20px; border: none; padding: 2px 15px; font-weight: bold; cursor: pointer;">
+            Tambah <span style="font-size: 20px;">+</span>
+        </button>
+    </h2>
+
+    <table id="pengabdianTable" style="border-collapse: collapse; width: 100%; text-align: center;">
+        <thead style="background-color: #3bb3e6; color: white;">
+            <tr>
+                <th>Judul Pengabdian</th>
+                <th>Tahun</th>
+                <th>Level</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: white;">
+                <td><a href="show_PKM.html">PKM 1</a></td>
+                <td>2024</td>
+                <td>Internasional</td>
+                <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+            </tr>
+            <tr style="background-color: #b3e5fc;">
+                <td><a href="#">PKM 2</a></td>
+                <td>2025</td>
+                <td>Nasional</td>
+                <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+            </tr>
+            <tr style="background-color: white;">
+                <td><a href="#">PKM 3</a></td>
+                <td>2024</td>
+                <td>Lokal</td>
+                <td><img src="Logo/Trash.png" width="20" height="20" alt="Hapus" onclick="hapusPenelitian(this)" style="cursor: pointer; transition: 0.3s; opacity: 0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const filterSelect = document.getElementById("filter");
+    const searchInput = document.getElementById("search");
+    const rows = document.querySelectorAll("#pengabdianTable tbody tr");
+
+    function applyFilters() {
+        const selected = filterSelect.value.toLowerCase();
+        const searchText = searchInput.value.toLowerCase();
+
+        rows.forEach(row => {
+            const levelMatch = (selected === "all" || row.cells[2].innerText.toLowerCase() === selected);
+            const textMatch = row.innerText.toLowerCase().includes(searchText);
+
+            if (levelMatch && textMatch) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+
+    filterSelect.addEventListener("change", applyFilters);
+    searchInput.addEventListener("keyup", applyFilters);
+</script>
+
+</body>
+</html>

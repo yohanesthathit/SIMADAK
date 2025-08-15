@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input PKM</title>
+    <link rel="stylesheet" href="input_pengabdian.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <img src="Logo/LOGO UKDW.png" alt="Logo UKDW">
+            <img src="Logo/LOGO FAKULTAS BISNIS.png" alt="Logo Fakultas Bisnis">
+            <div class="navbar-menu">
+                <a href="home.html">Home</a>
+                <a href="home.html?view=Pendidikan">Pendidikan</a>
+                <a href="home.html?view=Penelitian">Penelitian</a>
+                <a href="home.html?view=Pengabdian" class="active">Pengabdian</a>
+                <a href="sdm.html">SDM</a>
+            </div>
+        </div>
+        <a href="#" class="logout">Log Out</a>
+    </div>
+    <div class="container">
+        <h2>Form Input PKM</h2>
+        <form action="" method="post">
+            <table>
+                <tr>
+                    <td><label for="judul_pkm">Judul PKM</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="judul_pkm" name="judul_pkm" placeholder="Masukkan judul PKM" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="level">Level</label></td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" id="level" name="level" placeholder="Masukkan level">
+                    </td>
+                    <td><label for="tahun">Tahun</label></td>
+                    <td>:</td>
+                    <td>
+                        <input type="number" id="tahun" name="tahun" placeholder="20xx" min="1900" max="2100" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="nik">NIK</label></td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" id="nik" name="nik" placeholder="Masukkan NIK">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="nama_dosen">Nama Dosen</label></td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" id="nama_dosen" name="nama_dosen" placeholder="Masukkan Nama Dosen">
+                    </td>
+                    <td><label for="sebagai">Sebagai</label></td>
+                    <td>:</td>
+                    <td>
+                        <select id="sebagai" name="sebagai">
+                            <option value="">Pilih peran</option>
+                            <option value="invited speaker">Invited Speaker</option>
+                            <option value="konsultan">Konsultan</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="pendanaan">Pendanaan Dari</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="text" id="pendanaan" name="pendanaan" placeholder="Sumber pendanaan">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="model_pkm">Model PKM Partisipatoris</label></td>
+                    <td>:</td>
+                    <td>
+                        <select id="model_pkm" name="model_pkm">
+                            <option value="">Pilih</option>
+                            <option value="ya">Ya</option>
+                            <option value="tidak">Tidak</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="mitra_jumlah">Mitra Kerjasama PKM (Jumlah)</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="number" id="mitra_jumlah" name="mitra_jumlah" min="0" placeholder="Jumlah mitra">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="bukti">Bukti (Link Drive)</label></td>
+                    <td>:</td>
+                    <td colspan="4">
+                        <input type="url" id="bukti" name="bukti" placeholder="https://drive.google.com/...">
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="diseminasi">Diseminasi PKM</label></td>
+                    <td>:</td>
+                    <td>
+                        <select id="diseminasi" name="diseminasi">
+                            <option value="">Pilih</option>
+                            <option value="lokal">Lokal</option>
+                            <option value="nasional">Nasional</option>
+                            <option value="internasional">Internasional</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="text-center">
+                        <button type="submit">Simpan</button>
+                        <button type="reset" class="reset-btn">Reset</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+</body>
+</html>

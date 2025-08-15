@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FFFFFF;
+    height: 100%; /*tambahkan ini */
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFD645;
+    padding: 8px 15px;
+    /* font-weight: bold; */
+    font-size: 20px;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar img {
+    height: 30px;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.navbar-menu a {
+    text-decoration: none;
+    color: black;
+}
+
+.navbar-menu a:hover {
+    text-decoration: underline;
+}
+
+.navbar-menu a.active {
+    font-weight: bold;
+}
+
+
+.logout {
+    text-decoration: none;
+    color: black;
+}
+
+/* Filter Dropdown */
+.filter-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 5%;
+    align-items: center;
+}
+
+select {
+    background-color: #FFD645;
+    border: 2px solid #c9a600;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Chart Container */
+.chart-container {
+    height: 100%;
+    margin: 30px auto;
+    background-color: #FFD645;
+    padding: 40px;
+    border-radius: 5px;
+    overflow: auto; /* tambahkan ini */
+}
+
+.chart-container h2 {
+    text-align: center;
+    font-size: 24px;
+}
+
+.chart-header-right {
+    position: relative;
+    padding: 10px 0;
+}
+
+.chart-header-right h2 {
+    text-align: center;
+    margin: 0;
+    font-size: 24px;
+}
+
+.detail-link {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    font-weight: bold;
+    text-decoration: underline;
+    color: black;
+}
+
+.detail-link:hover {
+    color: blue;
+    cursor: pointer;
+}
